@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kutubxona tizimi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { javon: "#173F35", qogoz: "#EEF1EE", muhr: "#C98A1B" },
+      fontFamily: { sans: ["Golos Text", "sans-serif"], sarlavha: ["Literata", "serif"] }
+    } } };
+  </script>
+  <style type="text/tailwindcss">
+    .input { @apply w-full rounded border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-muhr; }
+    .btn { @apply rounded bg-javon px-4 py-2 font-medium text-white hover:opacity-90; }
+    .link { @apply mr-3 font-medium text-javon underline; }
+    .panel { @apply rounded-lg border border-stone-300 bg-white p-4; }
+    .menu { @apply rounded px-4 py-2 text-left hover:bg-white/10; }
+    th, td { @apply border-b border-stone-200 p-3 text-left; }
+  </style>
+</head>
+<body class="bg-qogoz font-sans text-stone-800 md:flex">
+
+  <aside class="bg-javon p-4 text-white md:min-h-screen md:w-60">
+    <h1 class="mb-6 font-sarlavha text-2xl"><i data-lucide="library" class="mr-2 inline h-5 w-5"></i>Kutubxona</h1>
+    <nav class="flex flex-wrap gap-2 md:flex-col">
+      <button class="menu" data-page="bosh"><i data-lucide="layout-dashboard" class="mr-2 inline h-5 w-5"></i>Bosh sahifa</button>
+      <button class="menu" data-page="katalog"><i data-lucide="layout-grid" class="mr-2 inline h-5 w-5"></i>Katalog</button>
+      <button class="menu" data-page="kitoblar"><i data-lucide="book-open" class="mr-2 inline h-5 w-5"></i>Kitoblar</button>
+      <button class="menu" data-page="azolar"><i data-lucide="users" class="mr-2 inline h-5 w-5"></i>A’zolar</button>
+      <button class="menu" data-page="ijara"><i data-lucide="repeat" class="mr-2 inline h-5 w-5"></i>Ijara</button>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-4 md:p-8">
+
+    <section id="bosh" class="page hidden">
+      <h2 class="mb-4 font-sarlavha text-3xl">Umumiy holat</h2>
+      <div id="statistika" class="grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
+      <h3 class="mb-2 mt-8 font-sarlavha text-xl">Janrlar bo’yicha kitoblar</h3>
+      <div id="janrlar" class="panel space-y-3"></div>
+    </section>
+
+    <section id="katalog" class="page">
+      <h2 class="mb-4 font-sarlavha text-3xl">Katalog</h2>
+      <div class="mb-4 grid gap-3 md:grid-cols-2">
+        <input id="katQidiruv" class="input" placeholder="Kitob yoki muallifni qidiring">
+        <select id="katJanr" class="input"></select>
+      </div>
+      <p id="katSoni" class="mb-3"></p>
+      <div id="kartalar" class="space-y-8"></div>
+    </section>
+
+    <section id="kitoblar" class="page hidden">
+      <h2 class="mb-4 font-sarlavha text-3xl">Kitoblar</h2>
+      <form id="kitobForm" class="panel mb-4 grid gap-3 md:grid-cols-5">
+        <input class="input" name="nom" placeholder="Kitob nomi" required>
+        <input class="input" name="muallif" placeholder="Muallif" required>
+        <select class="input" name="janr"></select>
+        <input class="input" name="soni" type="number" min="1" placeholder="Soni" required>
+        <button class="btn">Saqlash</button>
+      </form>
+      <div class="mb-4 grid gap-3 md:grid-cols-2">
+        <input id="qidiruv" class="input" placeholder="Nom yoki muallif bo’yicha qidirish">
+        <select id="filtr" class="input"></select>
+      </div>
+      <div class="panel overflow-x-auto">
+        <table class="w-full">
+          <thead><tr><th>Nomi</th><th>Muallif</th><th>Janr</th><th>Mavjud</th><th>Amallar</th></tr></thead>
+          <tbody id="kitobJadval"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="azolar" class="page hidden">
+      <h2 class="mb-4 font-sarlavha text-3xl">A’zolar</h2>
+      <form id="azoForm" class="panel mb-4 grid gap-3 md:grid-cols-3">
+        <input class="input" name="ism" placeholder="Ism va familiya" required>
+        <input class="input" name="telefon" type="tel" placeholder="Telefon raqami" required>
+        <button class="btn">A’zo qo’shish</button>
+      </form>
+      <div class="panel overflow-x-auto">
+        <table class="w-full">
+          <thead><tr><th>Ism</th><th>Telefon</th><th>Qo’lidagi kitoblar</th><th>Amallar</th></tr></thead>
+          <tbody id="azoJadval"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ijara" class="page hidden">
+      <h2 class="mb-4 font-sarlavha text-3xl">Ijara</h2>
+      <form id="ijaraForm" class="panel mb-4 grid gap-3 md:grid-cols-4">
+        <select class="input" name="kitobId" required></select>
+        <select class="input" name="azoId" required></select>
+        <input class="input" name="muddat" type="date" required aria-label="Qaytarish muddati">
+        <button class="btn">Kitob berish</button>
+      </form>
+      <div class="panel overflow-x-auto">
+        <table class="w-full">
+          <thead><tr><th>Kitob</th><th>A’zo</th><th>Muddat</th><th>Holat</th></tr></thead>
+          <tbody id="ijaraJadval"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="oquvchi" class="w-11/12 max-w-2xl rounded-lg bg-amber-50 p-6 backdrop:bg-black/60">
+    <h2 id="oqNom" class="font-sarlavha text-2xl"></h2>
+    <p id="oqMuallif" class="mb-3 text-stone-600"></p>
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      <button id="ijaraTugma" class="btn disabled:opacity-40">Ijaraga berish</button>
+      <label class="btn cursor-pointer">Matn yuklash (.txt)<input id="fayl" type="file" accept=".txt" class="hidden"></label>
+      <button id="kichik" class="btn" aria-label="Shriftni kichraytirish">A−</button>
+      <button id="katta" class="btn" aria-label="Shriftni kattalashtirish">A+</button>
+    </div>
+    <p id="oqMatn" class="max-h-[50vh] overflow-y-auto whitespace-pre-wrap font-sarlavha font-normal leading-relaxed"></p>
+    <div id="betlash" class="mt-3 flex items-center justify-between">
+      <button id="oldingi" class="btn">Oldingi bet</button><span id="betRaqam"></span><button id="keyingi" class="btn">Keyingi bet</button>
+    </div>
+    <a id="oqHavola" class="link mt-3 inline-block" target="_blank" rel="noopener">To‘liq matnni internetdan izlash</a>
+    <form method="dialog" class="mt-3"><button class="btn">Yopish</button></form>
+  </dialog>
+
+  <script src="kitoblar.js"></script>
+  <script src="matnlar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
